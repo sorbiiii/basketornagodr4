@@ -1,6 +1,22 @@
 {
   "items": [
     {
+      "slug": "nino-ronco-ornago-il-punto-sulla-stagione",
+      "ref": "punto-2026-12-12",
+      "kind": "punto",
+      "title": "Nino Ronco Ornago: il punto sulla stagione",
+      "excerpt": "I risultati delle ultime partite e i migliori marcatori della stagione della squadra di basket di Ornago.",
+      "category": "DR4",
+      "date": "2026-12-12",
+      "body": [
+        "La stagione della Pallacanestro Nino Ronco Ornago prosegue con un bilancio di 2 vittorie e 5 sconfitte in 7 partite giocate. La squadra ha segnato 438 punti e ne ha subiti 478. La prossima sfida è in programma giovedì 17 dicembre 2026, alle 21:30, al Palazzetto dello sport di Ornago contro la Rosa Basket Trezzano.",
+        "Nell'ultima giornata di campionato, la squadra ha vinto contro la Forze Vive Inzago con un punteggio di 93 a 54. La vittoria è arrivata con uno scarto di 39 punti. La partita si è giocata domenica 29 novembre 2026, alle 18:00, presso la Palestra di Inzago.",
+        "Giovedì 3 dicembre 2026, la squadra ha perso contro la Fortitudo Busnago per 42 a 62. La partita si è giocata al Palazzetto dello sport di Ornago. La sconfitta è arrivata con uno scarto di 20 punti. Giovedì 10 dicembre 2026, la squadra ha perso contro la NpdA Cassano d'Adda per 58 a 63. La partita si è giocata presso la Palestra Comunale di Cassano d'Adda.",
+        "Alessio Ninive è il miglior marcatore della stagione con 78 punti in 6 partite, per una media di 13 punti a partita. Seguono Federico Sorbera con 53 punti e Roberto Massa con 37 punti."
+      ],
+      "auto": true
+    },
+    {
       "slug": "nino-ronco-ornago-in-trasferta-a-cassano-d-adda",
       "ref": "anteprima-a8",
       "kind": "anteprima",
