@@ -1,0 +1,49 @@
+name: Aggiorna dati FIP
+
+# Ogni 30 minuti legge calendario, risultati e classifica dal sito FIP.
+# Se qualcosa è cambiato (nuovo risultato, data spostata...) salva il file e il sito
+# si ricostruisce da solo su Cloudflare. Se non cambia nulla, non succede niente.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bot-salva-dati
+  cancel-in-progress: false
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Leggi i dati da FIP
+        run: node scripts/fetch-fip.mjs
+
+      - name: Salva solo se è cambiato qualcosa
+        run: |
+          if git diff --quiet -- src/data/fip-snapshot.json; then
+            echo "Nessuna novità da FIP."
+            exit 0
+          fi
+          git config user.name "fip-bot"
+          git config user.email "fip-bot@users.noreply.github.com"
+          git add src/data/fip-snapshot.json
+          git commit -m "Aggiornamento automatico dati FIP"
+          git restore --worktree .
+          for i in 1 2 3; do
+            if git pull --rebase && git push; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Non sono riuscito a salvare su GitHub."
+          exit 1

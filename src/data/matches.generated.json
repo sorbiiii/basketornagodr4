@@ -1,0 +1,563 @@
+{
+  "players": [
+    {
+      "number": 35,
+      "firstName": "Federico",
+      "lastName": "Sorbera",
+      "role": "Guardia",
+      "height": "185 cm",
+      "born": 2007,
+      "photo": "/giocatori/p1.webp",
+      "bio": "Capitano e regista della squadra. Cresciuto nel vivaio di Ornago, detta i ritmi con letture rapide e una leadership silenziosa."
+    },
+    {
+      "number": 22,
+      "firstName": "Roberto",
+      "lastName": "Massa",
+      "role": "Playmaker",
+      "height": "",
+      "born": 2007,
+      "photo": "/giocatori/p2.webp",
+      "bio": "Tiratore puro, pericoloso da oltre l'arco e sempre pronto a prendersi il tiro decisivo."
+    },
+    {
+      "number": 23,
+      "firstName": "Matteo",
+      "lastName": "Zanellato",
+      "role": "Playmaker",
+      "height": "",
+      "born": null,
+      "photo": "/giocatori/p3.webp",
+      "bio": "Atletismo ed energia: attacca il ferro con decisione ed è il primo a correre in contropiede."
+    },
+    {
+      "number": 24,
+      "firstName": "Tommaso",
+      "lastName": "Polito",
+      "role": "Playmaker",
+      "height": "",
+      "born": 2007,
+      "photo": "/giocatori/p4.webp",
+      "bio": "Il totem sotto canestro. Protegge il ferro, lotta su ogni rimbalzo e non ha paura del contatto."
+    },
+    {
+      "number": 26,
+      "firstName": "Gioele",
+      "lastName": "Brivio",
+      "role": "Guardia",
+      "height": "",
+      "born": null,
+      "photo": "/giocatori/p5.webp",
+      "bio": "Specialista difensivo: prende sempre in consegna il miglior attaccante avversario."
+    },
+    {
+      "number": 29,
+      "firstName": "Alessandro",
+      "lastName": "Riva",
+      "role": "Playmaker",
+      "height": "",
+      "born": 2008,
+      "photo": "/giocatori/p6.webp",
+      "bio": "Ala versatile, può giocare dentro e fuori. Mano educata dalla media e grande intelligenza tattica."
+    },
+    {
+      "number": 36,
+      "firstName": "Pietro",
+      "lastName": "Brambilla",
+      "role": "Guardia",
+      "height": "",
+      "born": 2007,
+      "photo": "/giocatori/p7.webp",
+      "bio": "Il cambio del regista: velocità, visione di gioco e tanta faccia tosta per la sua giovane età."
+    },
+    {
+      "number": 37,
+      "firstName": "Riccardo",
+      "lastName": "Fumagalli",
+      "role": "Centro",
+      "height": "",
+      "born": 2007,
+      "photo": "/giocatori/p8.webp",
+      "bio": "Esperienza e solidità al servizio della squadra. Blocchi granitici e rimbalzi offensivi sono il suo pane."
+    },
+    {
+      "number": 38,
+      "firstName": "Federico",
+      "lastName": "Brambilla",
+      "role": "Centro",
+      "height": "",
+      "born": 2008,
+      "photo": "",
+      "bio": ""
+    },
+    {
+      "number": 39,
+      "firstName": "Claudio",
+      "lastName": "Gerbasio",
+      "role": "Centro",
+      "height": "",
+      "born": null,
+      "photo": "",
+      "bio": ""
+    },
+    {
+      "number": 41,
+      "firstName": "Alessio",
+      "lastName": "Ninive",
+      "role": "Centro",
+      "height": "",
+      "born": 2007,
+      "photo": "",
+      "bio": ""
+    },
+    {
+      "number": 42,
+      "firstName": "Brayan",
+      "lastName": "Takayudo",
+      "role": "Guardia",
+      "height": "",
+      "born": null,
+      "photo": "",
+      "bio": ""
+    },
+    {
+      "number": 43,
+      "firstName": "Efrem",
+      "lastName": "Boneri",
+      "role": "Guardia",
+      "height": "",
+      "born": 2008,
+      "photo": "",
+      "bio": ""
+    },
+    {
+      "number": 46,
+      "firstName": "Federico",
+      "lastName": "Fumagalli",
+      "role": "Guardia",
+      "height": "",
+      "born": 2007,
+      "photo": "",
+      "bio": ""
+    },
+    {
+      "number": 47,
+      "firstName": "Riccardo",
+      "lastName": "Scarpati",
+      "role": "Centro",
+      "height": "",
+      "born": 2007,
+      "photo": "",
+      "bio": ""
+    },
+    {
+      "number": 51,
+      "firstName": "Filippo",
+      "lastName": "Sormani",
+      "role": "Guardia",
+      "height": "",
+      "born": 2008,
+      "photo": "",
+      "bio": ""
+    },
+    {
+      "number": 52,
+      "firstName": "Nicholas",
+      "lastName": "Pulga",
+      "role": "Playmaker",
+      "height": "",
+      "born": 2007,
+      "photo": "",
+      "bio": ""
+    },
+    {
+      "number": 58,
+      "firstName": "Tommaso",
+      "lastName": "Vaghi",
+      "role": "Centro",
+      "height": "",
+      "born": 2010,
+      "photo": "",
+      "bio": ""
+    }
+  ],
+  "lineups": {
+    "a1": [
+      {
+        "number": 46,
+        "starter": false,
+        "points": 10
+      },
+      {
+        "number": 51,
+        "starter": false,
+        "points": 8
+      },
+      {
+        "number": 24,
+        "starter": false,
+        "points": 6
+      },
+      {
+        "number": 47,
+        "starter": false,
+        "points": 6
+      },
+      {
+        "number": 38,
+        "starter": false,
+        "points": 6
+      },
+      {
+        "number": 36,
+        "starter": false,
+        "points": 6
+      },
+      {
+        "number": 35,
+        "starter": false,
+        "points": 5
+      },
+      {
+        "number": 22,
+        "starter": false,
+        "points": 2
+      },
+      {
+        "number": 41,
+        "starter": false,
+        "points": 1
+      },
+      {
+        "number": 39,
+        "starter": false,
+        "points": 1
+      },
+      {
+        "number": 29,
+        "starter": false,
+        "points": 0
+      },
+      {
+        "number": 58,
+        "starter": false,
+        "points": 0
+      }
+    ],
+    "a3": [
+      {
+        "number": 41,
+        "starter": false,
+        "points": 23
+      },
+      {
+        "number": 35,
+        "starter": false,
+        "points": 11
+      },
+      {
+        "number": 24,
+        "starter": false,
+        "points": 8
+      },
+      {
+        "number": 29,
+        "starter": false,
+        "points": 8
+      },
+      {
+        "number": 22,
+        "starter": false,
+        "points": 8
+      },
+      {
+        "number": 46,
+        "starter": false,
+        "points": 5
+      },
+      {
+        "number": 42,
+        "starter": false,
+        "points": 5
+      },
+      {
+        "number": 58,
+        "starter": false,
+        "points": 4
+      },
+      {
+        "number": 36,
+        "starter": false,
+        "points": 4
+      },
+      {
+        "number": 38,
+        "starter": false,
+        "points": 1
+      },
+      {
+        "number": 37,
+        "starter": false,
+        "points": 0
+      },
+      {
+        "number": 39,
+        "starter": false,
+        "points": 0
+      },
+      {
+        "number": 47,
+        "starter": false,
+        "points": 0
+      }
+    ],
+    "a4": [
+      {
+        "number": 41,
+        "starter": true,
+        "points": 18
+      },
+      {
+        "number": 42,
+        "starter": false,
+        "points": 12
+      },
+      {
+        "number": 22,
+        "starter": false,
+        "points": 11
+      },
+      {
+        "number": 46,
+        "starter": false,
+        "points": 9
+      },
+      {
+        "number": 35,
+        "starter": false,
+        "points": 8
+      },
+      {
+        "number": 47,
+        "starter": true,
+        "points": 4
+      },
+      {
+        "number": 23,
+        "starter": false,
+        "points": 4
+      },
+      {
+        "number": 39,
+        "starter": false,
+        "points": 0
+      },
+      {
+        "number": 29,
+        "starter": false,
+        "points": 0
+      },
+      {
+        "number": 58,
+        "starter": false,
+        "points": 0
+      },
+      {
+        "number": 26,
+        "starter": false,
+        "points": 0
+      },
+      {
+        "number": 36,
+        "starter": false,
+        "points": 0
+      }
+    ],
+    "a5": [
+      {
+        "number": 41,
+        "starter": false,
+        "points": 11
+      },
+      {
+        "number": 35,
+        "starter": false,
+        "points": 8
+      },
+      {
+        "number": 39,
+        "starter": false,
+        "points": 6
+      },
+      {
+        "number": 29,
+        "starter": false,
+        "points": 6
+      },
+      {
+        "number": 24,
+        "starter": false,
+        "points": 5
+      },
+      {
+        "number": 22,
+        "starter": false,
+        "points": 5
+      },
+      {
+        "number": 42,
+        "starter": false,
+        "points": 5
+      },
+      {
+        "number": 47,
+        "starter": true,
+        "points": 4
+      },
+      {
+        "number": 38,
+        "starter": false,
+        "points": 3
+      },
+      {
+        "number": 52,
+        "starter": false,
+        "points": 0
+      },
+      {
+        "number": 43,
+        "starter": false,
+        "points": 0
+      },
+      {
+        "number": 51,
+        "starter": true,
+        "points": 0
+      }
+    ],
+    "a6": [
+      {
+        "number": 41,
+        "starter": false,
+        "points": 17
+      },
+      {
+        "number": 35,
+        "starter": false,
+        "points": 15
+      },
+      {
+        "number": 36,
+        "starter": false,
+        "points": 14
+      },
+      {
+        "number": 24,
+        "starter": false,
+        "points": 12
+      },
+      {
+        "number": 39,
+        "starter": false,
+        "points": 8
+      },
+      {
+        "number": 23,
+        "starter": false,
+        "points": 8
+      },
+      {
+        "number": 51,
+        "starter": false,
+        "points": 7
+      },
+      {
+        "number": 22,
+        "starter": false,
+        "points": 5
+      },
+      {
+        "number": 42,
+        "starter": false,
+        "points": 3
+      },
+      {
+        "number": 47,
+        "starter": false,
+        "points": 2
+      },
+      {
+        "number": 38,
+        "starter": false,
+        "points": 2
+      },
+      {
+        "number": 43,
+        "starter": false,
+        "points": 0
+      }
+    ],
+    "a7": [
+      {
+        "number": 41,
+        "starter": true,
+        "points": 8
+      },
+      {
+        "number": 51,
+        "starter": true,
+        "points": 8
+      },
+      {
+        "number": 35,
+        "starter": false,
+        "points": 6
+      },
+      {
+        "number": 22,
+        "starter": true,
+        "points": 6
+      },
+      {
+        "number": 39,
+        "starter": false,
+        "points": 5
+      },
+      {
+        "number": 36,
+        "starter": true,
+        "points": 3
+      },
+      {
+        "number": 43,
+        "starter": false,
+        "points": 2
+      },
+      {
+        "number": 23,
+        "starter": false,
+        "points": 2
+      },
+      {
+        "number": 24,
+        "starter": true,
+        "points": 1
+      },
+      {
+        "number": 29,
+        "starter": false,
+        "points": 1
+      },
+      {
+        "number": 26,
+        "starter": false,
+        "points": 0
+      },
+      {
+        "number": 42,
+        "starter": false,
+        "points": 0
+      }
+    ]
+  }
+}

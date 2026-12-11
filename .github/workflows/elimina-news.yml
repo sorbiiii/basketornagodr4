@@ -1,0 +1,56 @@
+name: Elimina una news
+
+# Per cancellare una news che non vuoi più:
+#   GitHub → Actions → "Elimina una news" → Run workflow → scrivi quale news eliminare.
+# Puoi incollare l'indirizzo della news (la riga che compare nel browser, es. https://…/news/nome-della-news)
+# oppure scrivere una parte del titolo. Se non è chiaro quale, il log ti elenca le possibilità.
+# La news sparisce dal sito dopo un paio di minuti e l'IA non la riscrive.
+on:
+  workflow_dispatch:
+    inputs:
+      news:
+        description: "Quale news eliminare? Incolla l'indirizzo della news oppure scrivi una parte del titolo"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bot-salva-dati
+  cancel-in-progress: false
+
+jobs:
+  elimina:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Elimina la news
+        env:
+          NEWS_QUERY: ${{ inputs.news }}
+        run: node scripts/delete-news.mjs
+
+      - name: Salva
+        run: |
+          git add src/data/news.generated.json src/data/news.blocked.json
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica."
+            exit 0
+          fi
+          git config user.name "news-bot"
+          git config user.email "news-bot@users.noreply.github.com"
+          git commit -m "News eliminata dall'amministratore"
+          git restore --worktree .
+          for i in 1 2 3; do
+            if git pull --rebase && git push; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Non sono riuscito a salvare su GitHub."
+          exit 1
