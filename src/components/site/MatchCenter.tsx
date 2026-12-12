@@ -96,13 +96,24 @@ export function MatchCenter() {
           </div>
           <div className="flex flex-wrap items-center gap-5">
             {next?.date && <Countdown target={next.date} />}
-            <Link
-              to="/calendario"
-              aria-label="Vai al calendario"
-              className="grid size-12 place-items-center bg-primary text-primary-foreground transition hover:bg-primary-deep"
-            >
-              <ArrowRight className="size-5" />
-            </Link>
+            {next ? (
+              <Link
+                to="/partita/$matchId"
+                params={{ matchId: next.id }}
+                aria-label="Vai alla prossima partita"
+                className="grid size-12 place-items-center bg-primary text-primary-foreground transition hover:bg-primary-deep"
+              >
+                <ArrowRight className="size-5" />
+              </Link>
+            ) : (
+              <Link
+                to="/calendario"
+                aria-label="Vai al calendario"
+                className="grid size-12 place-items-center bg-primary text-primary-foreground transition hover:bg-primary-deep"
+              >
+                <ArrowRight className="size-5" />
+              </Link>
+            )}
           </div>
         </div>
       </div>
