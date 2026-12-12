@@ -46,7 +46,7 @@ export function SiteFooter() {
             </p>
           </div>
           <p className="mt-5 max-w-sm text-sm text-muted-foreground">
-            Cuore, grinta, Ornago. La pallacanestro del nostro paese, dal Minibasket alla Prima
+            Nino, Ronco, Ornago. La pallacanestro del nostro paese, dal Minibasket alla Prima
             Squadra.
           </p>
           <SocialLinks className="mt-4 -ml-2" />
