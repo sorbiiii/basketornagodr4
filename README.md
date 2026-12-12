@@ -20,7 +20,7 @@ Build a modern, high-energy, professional basketball club website for "Pallacane
 
 ### 3. HOMEPAGE SECTIONS (Olimpia Milano Layout Style)
 
-- **Hero Section:** Full-width dynamic banner featuring a high-impact dark basketball court background, bold headline (e.g., "CUORE, GRINTA, ORNAGO"), latest match highlight or season launch announcement, and a red action button.
+- **Hero Section:** Full-width dynamic banner featuring a high-impact dark basketball court background, bold headline (e.g., "NINO, RONCO, ORNAGO"), latest match highlight or season launch announcement, and a red action button.
 
 - **Match Center Ticker (Bar):** Immediately below the hero, a sleek horizontal bar showing:
 
