@@ -222,6 +222,41 @@ for (const c of sorted(sheets["Convocati"])) {
   lineups[id].push({ number, starter: isYes(c[4]), points: num(c[5]) });
 }
 
+// Quarti (foglio facoltativo): una riga per partita, punti di Casa e Ospite in ogni quarto
+const quarters = {};
+const quarterPoints = (v, label) => {
+  if (str(v) === "") return null;
+  const n = num(v);
+  if (n === null || !Number.isInteger(n) || n < 0) {
+    warn(`${label}: «${str(v)}» non è un numero di punti valido. Cella ignorata.`);
+    return null;
+  }
+  return n;
+};
+if (sheets["Quarti"]) {
+  for (const c of sorted(sheets["Quarti"])) {
+    if (str(c[0]) === "") continue;
+    const id = roundId(c[0]);
+    if (!id) {
+      warn(`Quarti: giornata «${str(c[0])}» non valida (usa A1…A11 oppure R1…R11). Riga ignorata.`);
+      continue;
+    }
+    const label = `Quarti, giornata ${id.toUpperCase()}`;
+    const home = [2, 4, 6, 8].map((i, q) => quarterPoints(c[i], `${label} Q${q + 1} Casa`));
+    const away = [3, 5, 7, 9].map((i, q) => quarterPoints(c[i], `${label} Q${q + 1} Ospite`));
+    // Un quarto conta solo se ci sono entrambi i punteggi.
+    for (let q = 0; q < 4; q++) {
+      if ((home[q] === null) !== (away[q] === null)) {
+        warn(`${label}: Q${q + 1} ha il punteggio di una sola squadra. Quarto ignorato.`);
+        home[q] = null;
+        away[q] = null;
+      }
+    }
+    if ([...home, ...away].every((v) => v === null)) continue;
+    quarters[id] = { home, away };
+  }
+}
+
 // Controlli di coerenza con il calendario FIP (solo avvisi, non bloccano la build)
 let fipMatches = [];
 try {
@@ -247,8 +282,27 @@ if (fipMatches.length > 0) {
   }
 }
 
-writeFileSync(OUT_PATH, `${JSON.stringify({ players, lineups }, null, 2)}\n`);
+if (fipMatches.length > 0) {
+  for (const [id, q] of Object.entries(quarters)) {
+    const label = id.toUpperCase();
+    const match = fipMatches.find((m) => m.id === id);
+    if (!match) {
+      warn(`Quarti, giornata ${label}: nel calendario FIP non c'è una partita per la squadra. I dati restano nel file ma non compaiono sul sito.`);
+      continue;
+    }
+    if (match.homeScore === null || match.awayScore === null) continue;
+    if ([...q.home, ...q.away].some((v) => v === null)) continue;
+    const sum = (a) => a.reduce((t, v) => t + v, 0);
+    if (sum(q.home) !== match.homeScore || sum(q.away) !== match.awayScore) {
+      warn(
+        `Quarti, giornata ${label}: i quarti fanno ${sum(q.home)} - ${sum(q.away)} ma il risultato FIP è ${match.homeScore} - ${match.awayScore} (supplementare o errore di battitura?).`,
+      );
+    }
+  }
+}
+
+writeFileSync(OUT_PATH, `${JSON.stringify({ players, lineups, quarters }, null, 2)}\n`);
 console.log(
-  `[import-excel] OK: ${players.length} giocatori, ${Object.keys(lineups).length} partite con quintetto` +
+  `[import-excel] OK: ${players.length} giocatori, ${Object.keys(lineups).length} partite con quintetto, ${Object.keys(quarters).length} con i quarti` +
     (warnings.length ? `, ${warnings.length} avvisi.` : "."),
 );
