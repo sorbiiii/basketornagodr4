@@ -1,10 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { CalendarDays, Clock, MapPin } from "lucide-react";
 
 import { Countdown } from "@/components/site/Countdown";
 import { PageHero, SectionHeading } from "@/components/site/SectionHeading";
 import { FixturesTabs } from "@/components/site/Standings";
-import { container, seo } from "@/components/site/styles";
+import { container, ctaClass, seo } from "@/components/site/styles";
 import { formatMatchDate, formatTime } from "@/data/format";
 import { useClubData } from "@/lib/club-matches";
 
@@ -59,6 +59,13 @@ function Page() {
                       </li>
                     )}
                   </ul>
+                  <Link
+                    to="/partita/$matchId"
+                    params={{ matchId: nextMatch.id }}
+                    className={`${ctaClass} mt-6 px-4`}
+                  >
+                    Dettagli partita
+                  </Link>
                 </div>
                 {nextMatch.date && <Countdown target={nextMatch.date} />}
               </div>
