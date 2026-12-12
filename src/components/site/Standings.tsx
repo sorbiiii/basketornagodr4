@@ -244,7 +244,6 @@ export function ResultsList() {
                 </p>
                 <p className="text-xs text-muted-foreground">
                   {r.date ? formatMatchDate(r.date) : "Data da definire"}
-                  {r.lineup.length > 0 ? " · quintetto e punti" : ""}
                 </p>
               </div>
               <span className="font-display text-2xl font-bold tabular-nums">
