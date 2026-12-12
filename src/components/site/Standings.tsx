@@ -213,10 +213,15 @@ export function FixturesTabs({
   );
 }
 
-export function ResultsList() {
+export function ResultsList({ tone = "dark" }: { tone?: "paper" | "dark" }) {
   const { past } = useClubData();
+  const paper = tone === "paper";
   if (past.length === 0) {
-    return <p className="text-sm text-muted-foreground">Nessuna partita giocata per ora.</p>;
+    return (
+      <p className={cn("text-sm", paper ? "text-paper-muted" : "text-muted-foreground")}>
+        Nessuna partita giocata per ora.
+      </p>
+    );
   }
   return (
     <ul className="space-y-2">
@@ -227,30 +232,52 @@ export function ResultsList() {
             <Link
               to="/partita/$matchId"
               params={{ matchId: r.id }}
-              className="group grid grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-4 bg-card p-4 transition hover:bg-card/70 focus-visible:outline-2 focus-visible:outline-ring"
+              className={cn(
+                "group grid grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-4 p-4 transition hover:translate-x-1 focus-visible:outline-2 focus-visible:outline-ring",
+                paper ? "bg-paper-foreground/5 hover:bg-paper-foreground/10" : "bg-card hover:bg-card/70",
+              )}
             >
               <span
                 className={cn(
                   "grid size-9 place-items-center font-display text-lg font-bold",
-                  won ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground",
+                  won
+                    ? "bg-primary text-primary-foreground"
+                    : paper
+                      ? "bg-paper-foreground/15 text-paper-muted"
+                      : "bg-muted text-muted-foreground",
                 )}
                 aria-label={won === null ? "Risultato in arrivo" : won ? "Vittoria" : "Sconfitta"}
               >
                 {won === null ? "?" : won ? "V" : "P"}
               </span>
               <div className="min-w-0">
-                <p className="truncate font-display text-lg font-semibold uppercase">
-                  {r.home} <span className="text-muted-foreground">-</span> {r.away}
+                <p
+                  className={cn(
+                    "truncate font-display text-lg font-semibold uppercase",
+                    paper && "text-paper-foreground",
+                  )}
+                >
+                  {r.home}{" "}
+                  <span className={paper ? "text-paper-muted" : "text-muted-foreground"}>-</span>{" "}
+                  {r.away}
                 </p>
-                <p className="text-xs text-muted-foreground">
+                <p className={cn("text-xs", paper ? "text-paper-muted" : "text-muted-foreground")}>
                   {r.date ? formatMatchDate(r.date) : "Data da definire"}
                 </p>
               </div>
-              <span className="font-display text-2xl font-bold tabular-nums">
+              <span
+                className={cn(
+                  "font-display text-2xl font-bold tabular-nums",
+                  paper && "text-paper-foreground",
+                )}
+              >
                 {isPlayed(r) ? `${r.homeScore} - ${r.awayScore}` : "in arrivo"}
               </span>
               <ChevronRight
-                className="size-5 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-primary"
+                className={cn(
+                  "size-5 transition group-hover:translate-x-0.5 group-hover:text-primary",
+                  paper ? "text-paper-muted" : "text-muted-foreground",
+                )}
                 aria-hidden
               />
             </Link>
