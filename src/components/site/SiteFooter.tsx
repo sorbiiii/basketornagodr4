@@ -89,7 +89,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-border">
         <p className={`${container} py-5 text-xs text-muted-foreground`}>
-          © 2026 {CLUB.name} · Stagione {CLUB.season} · Campionato {CLUB.league}
+          © 2026 Nino Ronco Ornago. Tutti i diritti riservati.
         </p>
       </div>
     </footer>
