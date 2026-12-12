@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import logo from "@/assets/logo.webp";
 import { CLUB, NAV } from "@/data/club";
+import { useClubData } from "@/lib/club-matches";
 import { ctaClass } from "./styles";
 
 export function SocialLinks({ className = "" }: { className?: string }) {
@@ -27,6 +28,17 @@ export function SocialLinks({ className = "" }: { className?: string }) {
         </a>
       ))}
     </div>
+  );
+}
+
+/** Porta alla pagina della prossima partita (o al calendario se non ce ne sono). */
+function NextMatchLink({ className, onClick }: { className: string; onClick?: () => void }) {
+  const { next } = useClubData();
+  const props = { className, ...(onClick ? { onClick } : {}), children: "Prossima Partita" };
+  return next ? (
+    <Link to="/partita/$matchId" params={{ matchId: next.id }} {...props} />
+  ) : (
+    <Link to="/calendario" {...props} />
   );
 }
 
@@ -88,12 +100,9 @@ export function SiteHeader() {
 
           <SocialLinks className="hidden xl:flex" />
 
-          <Link
-            to="/calendario"
+          <NextMatchLink
             className={`${ctaClass} ml-auto px-4 py-2.5 whitespace-nowrap max-sm:hidden xl:ml-0`}
-          >
-            Prossima Partita
-          </Link>
+          />
 
           {/* Pulsante menu: due linee che diventano una X (due linee oblique). */}
           <button
@@ -147,9 +156,7 @@ export function SiteHeader() {
             ))}
           </nav>
           <div className="shrink-0 space-y-4 p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
-            <Link to="/calendario" onClick={close} className={`${ctaClass} w-full`}>
-              Prossima Partita
-            </Link>
+            <NextMatchLink onClick={close} className={`${ctaClass} w-full`} />
             <SocialLinks className="justify-center" />
           </div>
         </div>
