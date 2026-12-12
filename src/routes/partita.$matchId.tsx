@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, MapPin } from "lucide-react";
 import { useState } from "react";
 
 import { PlayerCard, PlayerDialog } from "@/components/site/Roster";
@@ -116,7 +116,21 @@ function MatchPage() {
               {played ? match.awayScore : "TBD"}
             </span>
           </div>
-          {match.venue && <p className="mt-6 text-sm text-muted-foreground">{match.venue}</p>}
+          {match.venue && (
+            <p className="mt-6 text-sm text-muted-foreground">
+              {/* Indirizzo cliccabile: apre il campo di gioco su Google Maps. */}
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(match.venue)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Apri ${match.venue} su Google Maps`}
+                className="group inline-flex items-start gap-2 underline decoration-muted-foreground/40 underline-offset-4 transition hover:text-primary hover:decoration-primary focus-visible:outline-2 focus-visible:outline-ring"
+              >
+                <MapPin className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+                <span>{match.venue}</span>
+              </a>
+            </p>
+          )}
         </div>
       </section>
 
