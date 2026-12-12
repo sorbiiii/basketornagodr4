@@ -71,11 +71,11 @@ function MatchPage() {
         />
         <div className={`${container} py-10 md:py-16`}>
           <Link
-            to="/risultati"
+            to={played ? "/risultati" : "/calendario"}
             className="mb-8 inline-flex items-center gap-2 font-display text-sm font-medium uppercase tracking-widest text-muted-foreground transition hover:text-primary"
           >
             <ArrowLeft className="size-4" aria-hidden />
-            Tutti i risultati
+            {played ? "Tutti i risultati" : "Calendario"}
           </Link>
           <p className="mb-4 flex flex-wrap items-center gap-3 font-display text-sm font-medium uppercase tracking-[0.3em] text-primary">
             <span className="h-0.5 w-10 bg-primary" aria-hidden />
@@ -93,7 +93,7 @@ function MatchPage() {
           </p>
           <h1 className="sr-only">
             {match.home} - {match.away}
-            {played ? ` ${match.homeScore}-${match.awayScore}` : ""}
+            {played ? ` ${match.homeScore}-${match.awayScore}` : " TBD"}
           </h1>
           <div
             aria-hidden
@@ -105,7 +105,7 @@ function MatchPage() {
               {match.home}
             </span>
             <span className="text-5xl font-bold tabular-nums text-primary sm:text-7xl">
-              {match.homeScore ?? "-"}
+              {played ? match.homeScore : "TBD"}
             </span>
             <span
               className={`text-3xl font-bold sm:text-5xl ${isClub(match.away) ? "" : "text-muted-foreground"}`}
@@ -113,7 +113,7 @@ function MatchPage() {
               {match.away}
             </span>
             <span className="text-5xl font-bold tabular-nums text-muted-foreground sm:text-7xl">
-              {match.awayScore ?? "-"}
+              {played ? match.awayScore : "TBD"}
             </span>
           </div>
           {match.venue && <p className="mt-6 text-sm text-muted-foreground">{match.venue}</p>}
