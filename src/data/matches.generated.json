@@ -558,6 +558,68 @@
         "starter": false,
         "points": 0
       }
+    ],
+    "a8": [
+      {
+        "number": 41,
+        "starter": false,
+        "points": 20
+      },
+      {
+        "number": 22,
+        "starter": false,
+        "points": 17
+      },
+      {
+        "number": 36,
+        "starter": false,
+        "points": 10
+      },
+      {
+        "number": 35,
+        "starter": false,
+        "points": 5
+      },
+      {
+        "number": 24,
+        "starter": false,
+        "points": 3
+      },
+      {
+        "number": 39,
+        "starter": false,
+        "points": 2
+      },
+      {
+        "number": 38,
+        "starter": false,
+        "points": 1
+      },
+      {
+        "number": 52,
+        "starter": false,
+        "points": 0
+      },
+      {
+        "number": 51,
+        "starter": false,
+        "points": 0
+      },
+      {
+        "number": 23,
+        "starter": false,
+        "points": 0
+      },
+      {
+        "number": 29,
+        "starter": false,
+        "points": 0
+      },
+      {
+        "number": 43,
+        "starter": false,
+        "points": 0
+      }
     ]
   }
 }
