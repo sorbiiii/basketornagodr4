@@ -16,7 +16,7 @@ import { CLUB, news } from "@/data/club";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: seo(
-      "Cuore, grinta, Ornago",
+      "Nino, Ronco, Ornago",
       "Sito ufficiale della Pallacanestro Nino Ronco Ornago: ultime news, Prima Squadra, prossima partita, classifica DR4 e settore giovanile.",
     ),
   }),
@@ -59,9 +59,9 @@ function Index() {
               Stagione {CLUB.season} · Campionato {CLUB.league}
             </p>
             <h1 className="text-[clamp(3.75rem,13vw,10rem)] leading-[0.95] font-bold">
-              Cuore,
+              Nino,
               <br />
-              Grinta,
+              Ronco,
               <br />
               <span className="text-primary">Ornago.</span>
             </h1>
