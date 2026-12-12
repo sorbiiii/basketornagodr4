@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-12T10:38:16.561Z",
+  "fetchedAt": "2026-12-10T23:18:55.559Z",
   "standings": [
     {
       "pos": 1,
@@ -44,22 +44,22 @@
     {
       "pos": 5,
       "team": "NPdA CASSANO D'ADDA",
-      "points": 10,
-      "played": 8,
-      "won": 5,
+      "points": 8,
+      "played": 7,
+      "won": 4,
       "lost": 3,
-      "pf": 477,
-      "pa": 468
+      "pf": 414,
+      "pa": 410
     },
     {
       "pos": 6,
       "team": "PALL. AURORA 1966 TREZZO",
-      "points": 8,
-      "played": 8,
-      "won": 4,
+      "points": 6,
+      "played": 7,
+      "won": 3,
       "lost": 4,
-      "pf": 474,
-      "pa": 486
+      "pf": 406,
+      "pa": 452
     },
     {
       "pos": 7,
@@ -75,21 +75,21 @@
       "pos": 8,
       "team": "STARCH NINO RONCO ORNAGO",
       "points": 4,
-      "played": 7,
+      "played": 6,
       "won": 2,
-      "lost": 5,
-      "pf": 438,
-      "pa": 478
+      "lost": 4,
+      "pf": 380,
+      "pa": 415
     },
     {
       "pos": 9,
       "team": "FORZE VIVE INZAGO",
       "points": 2,
-      "played": 7,
+      "played": 6,
       "won": 1,
-      "lost": 6,
-      "pf": 304,
-      "pa": 506
+      "lost": 5,
+      "pf": 270,
+      "pa": 438
     },
     {
       "pos": 10,
