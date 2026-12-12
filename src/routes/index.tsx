@@ -152,7 +152,7 @@ function Index() {
               title="Risultati"
               action={<MoreLink to="/risultati" label="Dettagli" paper />}
             />
-            <ResultsList />
+            <ResultsList tone="paper" />
           </Reveal>
         </div>
       </section>
