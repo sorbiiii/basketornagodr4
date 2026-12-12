@@ -1,7 +1,7 @@
 // Partite e classifica della Prima Squadra.
 //  - Calendario, risultati e classifica: dal sito FIP (src/data/fip-snapshot.json,
 //    aggiornato in automatico da scripts/fetch-fip.mjs).
-//  - Quintetti e punti dei giocatori: dal file Excel (src/data/matches.generated.json).
+//  - Quintetti, punti dei giocatori e punti per quarto: dal file Excel (src/data/matches.generated.json).
 import { useEffect, useState } from "react";
 
 import snapshot from "@/data/fip-snapshot.json";
@@ -17,14 +17,20 @@ import {
 } from "./fip";
 
 export type LineupEntry = { number: number; starter: boolean; points: number | null };
-export type ClubMatch = FipMatch & { lineup: LineupEntry[] };
+/** Punti per quarto (Q1..Q4) di Casa e Ospite; null = quarto non ancora inserito. */
+export type QuarterScores = { home: (number | null)[]; away: (number | null)[] };
+export type ClubMatch = FipMatch & { lineup: LineupEntry[]; quarters: QuarterScores | null };
 
 const lineups = generated.lineups as unknown as Record<string, LineupEntry[]>;
+// Dal foglio «Quarti» dell'Excel (può mancare finché il file non è stato importato).
+const quarterScores = ((generated as unknown as { quarters?: Record<string, QuarterScores> })
+  .quarters ?? {}) as Record<string, QuarterScores>;
 
 /** Tutte le partite della stagione, nell'ordine del calendario FIP. */
 export const allMatches: ClubMatch[] = (snapshot.matches as unknown as FipMatch[]).map((m) => ({
   ...m,
   lineup: lineups[m.id] ?? [],
+  quarters: quarterScores[m.id] ?? null,
 }));
 
 export const standings = snapshot.standings as FipStanding[];
