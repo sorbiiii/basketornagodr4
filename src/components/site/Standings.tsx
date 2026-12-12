@@ -88,7 +88,13 @@ export function StandingsTable({ full = false }: { full?: boolean }) {
 
 /** Upcoming fixtures with team tabs. `tone` picks colours for a white or dark section. */
 /** `limit`: mostra solo le prime N partite e, se ce ne sono altre, il link al calendario completo. */
-export function FixturesTabs({ tone = "paper", limit }: { tone?: "paper" | "dark"; limit?: number }) {
+export function FixturesTabs({
+  tone = "paper",
+  limit,
+}: {
+  tone?: "paper" | "dark";
+  limit?: number;
+}) {
   const [team, setTeam] = useState<TeamKey>("prima");
   const { upcoming: allUpcoming } = useClubData();
   const upcoming = limit ? allUpcoming.slice(0, limit) : allUpcoming;
@@ -131,56 +137,59 @@ export function FixturesTabs({ tone = "paper", limit }: { tone?: "paper" | "dark
           const home = isUs(f.home);
           const opponent = home ? f.away : f.home;
           return (
-            <li
-              key={f.id}
-              className={cn(
-                "grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 border-l-4 p-4 transition hover:translate-x-1",
-                home
-                  ? "border-primary"
-                  : paper
-                    ? "border-paper-foreground/25"
-                    : "border-foreground/25",
-                paper ? "bg-paper-foreground/5" : "bg-card",
-              )}
-            >
-              <div className="w-20 font-display leading-tight uppercase">
-                {f.date ? (
-                  <>
-                    <div className="text-sm font-semibold">{formatMatchDate(f.date)}</div>
-                    <div className="text-xl font-bold text-primary">{formatTime(f.date)}</div>
-                  </>
-                ) : (
-                  <div className="text-sm font-semibold text-primary">Data da definire</div>
-                )}
-              </div>
-              <div className="min-w-0">
-                <p className="truncate font-display text-lg font-semibold uppercase">
-                  <span className={paper ? "text-paper-muted" : "text-muted-foreground"}>
-                    {home ? "vs" : "@"}
-                  </span>{" "}
-                  {opponent}
-                </p>
-                <p
-                  className={cn(
-                    "truncate text-xs",
-                    paper ? "text-paper-muted" : "text-muted-foreground",
-                  )}
-                >
-                  {f.venue}
-                </p>
-              </div>
-              <span
+            <li key={f.id}>
+              <Link
+                to="/partita/$matchId"
+                params={{ matchId: f.id }}
                 className={cn(
-                  "px-2 py-1 text-[10px] font-semibold uppercase tracking-widest",
+                  "grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 border-l-4 p-4 transition hover:translate-x-1 focus-visible:outline-2 focus-visible:outline-ring",
                   home
-                    ? "bg-primary text-primary-foreground"
+                    ? "border-primary"
                     : paper
-                      ? "bg-paper-foreground text-paper"
-                      : "bg-foreground text-background",
+                      ? "border-paper-foreground/25"
+                      : "border-foreground/25",
+                  paper ? "bg-paper-foreground/5" : "bg-card",
                 )}
               >
-                {home ? "Casa" : "Trasferta"}
-              </span>
+                <div className="w-20 font-display leading-tight uppercase">
+                  {f.date ? (
+                    <>
+                      <div className="text-sm font-semibold">{formatMatchDate(f.date)}</div>
+                      <div className="text-xl font-bold text-primary">{formatTime(f.date)}</div>
+                    </>
+                  ) : (
+                    <div className="text-sm font-semibold text-primary">Data da definire</div>
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate font-display text-lg font-semibold uppercase">
+                    <span className={paper ? "text-paper-muted" : "text-muted-foreground"}>
+                      {home ? "vs" : "@"}
+                    </span>{" "}
+                    {opponent}
+                  </p>
+                  <p
+                    className={cn(
+                      "truncate text-xs",
+                      paper ? "text-paper-muted" : "text-muted-foreground",
+                    )}
+                  >
+                    {f.venue}
+                  </p>
+                </div>
+                <span
+                  className={cn(
+                    "px-2 py-1 text-[10px] font-semibold uppercase tracking-widest",
+                    home
+                      ? "bg-primary text-primary-foreground"
+                      : paper
+                        ? "bg-paper-foreground text-paper"
+                        : "bg-foreground text-background",
+                  )}
+                >
+                  {home ? "Casa" : "Trasferta"}
+                </span>
+              </Link>
             </li>
           );
         })}
@@ -194,7 +203,10 @@ export function FixturesTabs({ tone = "paper", limit }: { tone?: "paper" | "dark
           )}
         >
           Vedi il calendario completo
-          <ArrowRight className="size-4 text-primary transition-transform group-hover:translate-x-1" aria-hidden />
+          <ArrowRight
+            className="size-4 text-primary transition-transform group-hover:translate-x-1"
+            aria-hidden
+          />
         </Link>
       )}
     </div>
@@ -232,6 +244,7 @@ export function ResultsList() {
                 </p>
                 <p className="text-xs text-muted-foreground">
                   {r.date ? formatMatchDate(r.date) : "Data da definire"}
+                  {r.lineup.length > 0 ? " · quintetto e punti" : ""}
                 </p>
               </div>
               <span className="font-display text-2xl font-bold tabular-nums">
