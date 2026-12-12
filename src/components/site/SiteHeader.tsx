@@ -3,7 +3,13 @@ import { Facebook, Instagram, Menu, X, Youtube } from "lucide-react";
 import { useState } from "react";
 
 import logo from "@/assets/logo.webp";
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { CLUB, NAV } from "@/data/club";
 import { ctaClass } from "./styles";
 
