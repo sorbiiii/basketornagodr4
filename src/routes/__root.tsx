@@ -97,7 +97,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "Pallacanestro Nino Ronco Ornago" },
       {
         property: "og:description",
-        content: "Cuore, grinta, Ornago. Il sito ufficiale del club: news, squadre, calendario e classifica.",
+        content: "Nino, Ronco, Ornago. Il sito ufficiale del club: news, squadre, calendario e classifica.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
